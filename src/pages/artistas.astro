@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const artists = [
+  {
+    name: "Kairo & Nova",
+    role: "Dúo de Synthwave",
+    city: "Ciudad de México",
+    releases: "6 lanzamientos",
+    bio: "Mezclan sintetizadores analógicos con melodías nostálgicas y percusiones electrónicas.",
+  },
+  {
+    name: "Vortex Collective",
+    role: "Productores de Electrónica",
+    city: "Buenos Aires",
+    releases: "11 lanzamientos",
+    bio: "Enfocados en deep house, ritmos progresivos y sets pensados para la noche.",
+  },
+  {
+    name: "Mellow Tape",
+    role: "Beatmaker Lo-Fi",
+    city: "Quito",
+    releases: "9 lanzamientos",
+    bio: "Crean beats relajados con acordes cálidos y textura de cinta para acompañar largas jornadas.",
+  },
+  {
+    name: "Los Ecos del Sur",
+    role: "Banda Indie Alternativa",
+    city: "Santiago",
+    releases: "4 lanzamientos",
+    bio: "Guitarras con reverb, letras introspectivas y arreglos dinámicos en vivo.",
+  },
+  {
+    name: "Nómada Beats",
+    role: "Productor Hip-Hop",
+    city: "Bogotá",
+    releases: "8 lanzamientos",
+    bio: "Combina samples clásicos de boom bap con líneas de bajo contundentes.",
+  },
+  {
+    name: "Aether Sound",
+    role: "Proyecto Ambient",
+    city: "Lima",
+    releases: "5 lanzamientos",
+    bio: "Paisajes sonoros expansivos y texturas experimentales para concentración y descanso.",
+  },
+];
+---
+
+<Layout title="Artistas — SONORA">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 space-y-12">
+    <div class="space-y-3">
+      <span class="text-xs font-semibold uppercase tracking-wider text-violet-400">
+        Comunidad creativa
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+        Artistas destacados
+      </h1>
+      <p class="text-zinc-400 max-w-2xl text-sm sm:text-base">
+        Conoce a los creadores, bandas y productores independientes que dan vida al catálogo.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {artists.map((artist) => (
+        <article class="bg-zinc-900/80 border border-zinc-800 hover:border-violet-500/40 rounded-2xl p-6 flex flex-col justify-between space-y-6 transition-colors">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-3">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-violet-600 to-fuchsia-500 flex items-center justify-center text-white font-bold text-lg">
+                {artist.name.charAt(0)}
+              </div>
+              <span class="text-xs font-mono text-zinc-400 bg-zinc-950 border border-zinc-800 px-3 py-1 rounded-full">
+                {artist.releases}
+              </span>
+            </div>
+
+            <div>
+              <h2 class="text-xl font-bold text-white">{artist.name}</h2>
+              <p class="text-xs font-medium text-violet-400 mt-0.5">
+                {artist.role} · {artist.city}
+              </p>
+            </div>
+
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              {artist.bio}
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs">
+            <span class="text-zinc-500">Perfil verificado</span>
+            <a href="/lanzamientos" class="text-violet-400 hover:text-violet-300 font-semibold">
+              Ver música →
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,101 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const releases = [
+  {
+    title: "Neon Horizon",
+    artist: "Kairo & Nova",
+    type: "EP",
+    year: "2026",
+    genre: "Synthwave",
+    tracks: "5 pistas",
+    gradient: "from-violet-600 to-fuchsia-600",
+  },
+  {
+    title: "Late Night Grid",
+    artist: "Vortex Collective",
+    type: "Sencillo",
+    year: "2026",
+    genre: "Electrónica",
+    tracks: "04:18",
+    gradient: "from-cyan-500 to-blue-600",
+  },
+  {
+    title: "Rain on Glass",
+    artist: "Mellow Tape",
+    type: "Álbum",
+    year: "2026",
+    genre: "Lo-Fi",
+    tracks: "10 pistas",
+    gradient: "from-amber-500 to-orange-600",
+  },
+  {
+    title: "Horizon Lines",
+    artist: "Los Ecos del Sur",
+    type: "EP",
+    year: "2026",
+    genre: "Indie",
+    tracks: "4 pistas",
+    gradient: "from-emerald-500 to-teal-600",
+  },
+  {
+    title: "Concrete & Brass",
+    artist: "Nómada Beats",
+    type: "Sencillo",
+    year: "2026",
+    genre: "Hip-Hop",
+    tracks: "03:09",
+    gradient: "from-rose-500 to-red-600",
+  },
+  {
+    title: "Glass Nebula",
+    artist: "Aether Sound",
+    type: "Álbum",
+    year: "2026",
+    genre: "Ambient",
+    tracks: "8 pistas",
+    gradient: "from-indigo-500 to-purple-700",
+  },
+];
+---
+
+<Layout title="Lanzamientos — SONORA">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 space-y-12">
+    <div class="space-y-3">
+      <span class="text-xs font-semibold uppercase tracking-wider text-violet-400">
+        Novedades del catálogo
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+        Últimos lanzamientos
+      </h1>
+      <p class="text-zinc-400 max-w-2xl text-sm sm:text-base">
+        Explora los estrenos más recientes de la escena independiente: EPs, sencillos y álbumes listos para escuchar.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {releases.map((item) => (
+        <article class="group bg-zinc-900/80 border border-zinc-800 hover:border-zinc-700 rounded-2xl overflow-hidden transition-all hover:-translate-y-1">
+          <div class={`h-40 bg-gradient-to-br ${item.gradient} p-5 flex items-end justify-between`}>
+            <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-zinc-950/75 text-white backdrop-blur-sm">
+              {item.type} · {item.year}
+            </span>
+            <span class="text-xs font-mono text-white/90 bg-zinc-950/60 px-2.5 py-1 rounded-md">
+              {item.tracks}
+            </span>
+          </div>
+
+          <div class="p-6 space-y-3">
+            <span class="text-xs font-medium text-violet-400">{item.genre}</span>
+            <div>
+              <h2 class="text-xl font-bold text-white group-hover:text-violet-300 transition-colors">
+                {item.title}
+              </h2>
+              <p class="text-sm text-zinc-400 mt-0.5">{item.artist}</p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Layout>

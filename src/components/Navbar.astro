@@ -1,0 +1,93 @@
+---
+interface Props {
+  siteName?: string;
+}
+
+const { siteName = "SONORA" } = Astro.props;
+
+const navLinks = [
+  { name: "Inicio", href: "/" },
+  { name: "Lanzamientos", href: "/lanzamientos" },
+  { name: "Artistas", href: "/artistas" },
+  { name: "Eventos", href: "/eventos" },
+];
+---
+
+<header class="fixed top-0 left-0 w-full z-50 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800/60">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2 text-white font-bold text-xl tracking-wider">
+        <span class="w-8 h-8 rounded-full bg-gradient-to-tr from-violet-600 to-fuchsia-500 flex items-center justify-center">
+          <!-- Icono de onda/música SVG -->
+          <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+          </svg>
+        </span>
+        <span>{siteName}</span>
+      </a>
+
+      <!-- Navegación Desktop -->
+      <nav class="hidden md:flex items-center gap-8">
+        {navLinks.map((link) => (
+          <a 
+            href={link.href} 
+            class="text-sm font-medium text-zinc-300 hover:text-white transition-colors"
+          >
+            {link.name}
+          </a>
+        ))}
+      </nav>
+
+      <!-- Botón Acción Desktop -->
+      <div class="hidden md:flex items-center gap-4">
+        <a 
+          href="/escuchar" 
+          class="px-4 py-2 text-sm font-semibold text-white bg-violet-600 hover:bg-violet-500 rounded-full transition-all shadow-lg shadow-violet-600/20"
+        >
+          Escuchar ahora
+        </a>
+      </div>
+
+      <!-- Botón Menú Móvil -->
+      <button 
+        id="mobile-menu-btn" 
+        aria-label="Abrir menú"
+        class="md:hidden text-zinc-300 hover:text-white p-2"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Menú Desplegable Móvil -->
+  <div id="mobile-menu" class="hidden md:hidden bg-zinc-900 border-b border-zinc-800 px-4 pt-2 pb-6 space-y-3">
+    {navLinks.map((link) => (
+      <a 
+        href={link.href} 
+        class="block py-2 text-base font-medium text-zinc-300 hover:text-white"
+      >
+        {link.name}
+      </a>
+    ))}
+    <a 
+      href="/escuchar" 
+      class="block text-center mt-4 px-4 py-2.5 text-sm font-semibold text-white bg-violet-600 rounded-full"
+    >
+      Escuchar ahora
+    </a>
+  </div>
+</header>
+
+<script>
+  // Script ligero para alternar el menú en móviles
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+
+  btn?.addEventListener('click', () => {
+    menu?.classList.toggle('hidden');
+  });
+</script>

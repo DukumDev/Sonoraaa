@@ -1,0 +1,85 @@
+---
+const currentYear = new Date().getFullYear();
+
+const platforms = [
+  { name: "Spotify", href: "#" },
+  { name: "Apple Music", href: "#" },
+  { name: "SoundCloud", href: "#" },
+  { name: "YouTube Music", href: "#" },
+];
+
+const legalLinks = [
+  { name: "Privacidad", href: "/privacidad" },
+  { name: "Términos", href: "/terminos" },
+  { name: "Licencias", href: "/licencias" },
+];
+---
+
+<footer class="bg-zinc-950 border-t border-zinc-800/80 text-zinc-400">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      
+      <!-- Marca y descripción -->
+      <div class="col-span-1 md:col-span-2 space-y-4">
+        <a href="/" class="text-white font-bold text-xl tracking-wider flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-violet-500"></span>
+          SONORA
+        </a>
+        <p class="text-sm text-zinc-400 max-w-sm leading-relaxed">
+          Descubre nuevos sonidos, lanzamientos exclusivos y conecta con la escena musical independiente y electrónica.
+        </p>
+      </div>
+
+      <!-- Plataformas -->
+      <div>
+        <h3 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">
+          Escúchanos en
+        </h3>
+        <ul class="space-y-2.5 text-sm">
+          {platforms.map((item) => (
+            <li>
+              <a href={item.href} target="_blank" rel="noopener noreferrer" class="hover:text-violet-400 transition-colors">
+                {item.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div>
+        <h3 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">
+          Nuevos lanzamientos
+        </h3>
+        <p class="text-sm mb-3">Recibe alertas de estrenos y fechas de tours.</p>
+        <form class="flex gap-2">
+          <input 
+            type="email" 
+            placeholder="tu@correo.com" 
+            required
+            class="w-full px-3 py-2 text-sm bg-zinc-900 border border-zinc-800 rounded-lg text-white focus:outline-none focus:border-violet-500"
+          />
+          <button 
+            type="submit" 
+            class="px-4 py-2 text-sm font-medium text-white bg-violet-600 hover:bg-violet-500 rounded-lg transition-colors"
+          >
+            Unirse
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- Barra inferior -->
+    <div class="mt-12 pt-8 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <p>&copy; {currentYear} SONORA Music. Todos los derechos reservados.</p>
+      <div class="flex gap-6">
+        {legalLinks.map((link) => (
+          <a href={link.href} class="hover:text-white transition-colors">
+            {link.name}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</footer>
